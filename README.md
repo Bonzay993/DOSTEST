@@ -42,9 +42,9 @@ The website persists game files. It does not capture the CPU or memory state at 
 
 ### Prototype checks
 
-Tests used headless Chrome 156 on Windows and its simulated touchscreen. Wolfenstein 3D entered episode 1, produced audio samples, saved a named slot and loaded it after reopening. X-COM installed from the supplied media, placed a base in the Geoscape and loaded a saved campaign after reopening. Both games exported backups and accepted them in separate browser profiles. Scorched Earth entered a round, fired a shot and wrote a `.SAV` file from the buying menu. The Worms demo booted, produced audio samples and accepted touchscreen input through team selection. Fullscreen entered and exited in desktop Chrome.
+Tests used headless Chrome 156 on Windows and its simulated touchscreen. Wolfenstein 3D entered episode 1, produced audio samples and loaded a named slot after reopening. X-COM installed from the supplied media, placed a base in the Geoscape and loaded a saved campaign after reopening. Scorched Earth fired a shot and restored a `.SAV` file to a playable round after reopening. All three exported backups and accepted them in separate browser profiles. In the Worms demo, simulated touch selected both teams, confirmed the landscape and fired a shot. The demo produced audio samples. Fullscreen entered and exited in desktop Chrome.
 
-Physical Android, X-COM audio and the complete APK flow remain to be tested.
+On the private preview, the signed-in browser opened the catalogue and player. Unsigned requests to the homepage and catalogue returned HTTP 401. Gameplay and persistence were exercised on the local build. Physical Android, Scorched Earth and X-COM audio, and the APK flow remain to be tested.
 
 ## Cloudflare deployment
 

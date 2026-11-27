@@ -1,0 +1,16 @@
+{
+  "name": "dostest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:local": "node scripts/build.mjs --local",
+    "dev": "node scripts/serve.mjs dist.local",
+    "preview": "node scripts/serve.mjs dist",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "emulators": "8.5.2",
+    "fflate": "0.8.2"
+  }
+}

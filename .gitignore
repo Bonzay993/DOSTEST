@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist.local/
+.local/
+.wrangler/
+*.jsdos
+*.dos-save.json

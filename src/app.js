@@ -14,6 +14,15 @@ function mount(id) {
   main.replaceChildren(element(id).content.cloneNode(true));
 }
 
+function addFact(list, label, value) {
+  if (!value) return;
+  const term = document.createElement('dt');
+  term.textContent = label;
+  const definition = document.createElement('dd');
+  definition.textContent = value;
+  list.append(term, definition);
+}
+
 function renderLibrary(catalog) {
   mount('library-template');
   const playerCount = catalog.filter(game => !game.source).length;
@@ -64,9 +73,21 @@ function renderLibrary(catalog) {
     const genre = document.createElement('p');
     genre.className = 'game-meta';
     genre.textContent = game.genre || 'DOS game';
-    const description = document.createElement('p');
-    description.textContent = game.source ? 'Catalogue entry · Game files unavailable' : game.bundle ? 'Ready to play' : 'Player available · Local bundle needed';
-    info.append(title, genre, description);
+    const facts = document.createElement('p');
+    facts.className = 'card-facts';
+    facts.textContent = [game.year, game.developer, game.publisher].filter(Boolean).join(' · ');
+    const status = document.createElement('p');
+    status.className = 'card-status';
+    status.textContent = game.source ? 'Catalogue only · No game files' : game.bundle ? 'Ready to play' : 'Local bundle needed';
+    info.append(title, genre);
+    if (facts.textContent) info.append(facts);
+    if (game.description) {
+      const description = document.createElement('p');
+      description.className = 'card-description';
+      description.textContent = game.description;
+      info.append(description);
+    }
+    info.append(status);
     card.append(cover, info);
     return card;
   }
@@ -116,12 +137,7 @@ function renderReference(game) {
   element('reference-subtitle').textContent = 'This DOS title is listed in the catalogue. A playable bundle has not been configured.';
   const facts = element('reference-facts');
   for (const [label, value] of [['Genre', game.genre], ['First release', game.year], ['Developer', game.developer], ['Publisher', game.publisher]]) {
-    if (!value) continue;
-    const term = document.createElement('dt');
-    term.textContent = label;
-    const definition = document.createElement('dd');
-    definition.textContent = value;
-    facts.append(term, definition);
+    addFact(facts, label, value);
   }
   element('reference-source').href = game.source;
 }
@@ -162,6 +178,20 @@ function renderGame(game) {
   element('game-title').textContent = game.title;
   main.querySelector('.game-meta').textContent = `${game.genre} · ${game.year}`;
   main.querySelector('.game-description').textContent = game.description;
+  const facts = element('game-facts');
+  for (const [label, value] of [['Released', game.year], ['Developer', game.developer], ['Publisher', game.publisher], ['Genre', game.genre], ['Edition', game.edition], ['Platform', 'DOS']]) {
+    addFact(facts, label, value);
+  }
+  if (game.metadataUrl) {
+    element('game-metadata-source').hidden = false;
+    element('game-metadata-link').href = game.metadataUrl;
+  }
+  if (game.cover) {
+    element('game-art').hidden = false;
+    element('game-art-image').src = game.cover;
+    element('game-art-image').alt = `Original in-game image from ${game.title}`;
+    element('game-art-caption').textContent = game.imageCredit || 'Original in-game image from the supplied DOS edition.';
+  }
   element('start-edition').textContent = game.edition;
   element('start-instructions').textContent = game.start;
   element('controls-instructions').textContent = game.controls;

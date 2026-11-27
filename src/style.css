@@ -96,6 +96,11 @@ button[aria-pressed="true"], button.held { background: #405539; border-color: va
 .back-link { display: inline-block; margin: 1.4rem 0; color: var(--dim); }
 .game-heading h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); margin: .35rem 0 .55rem; }
 .game-heading { margin-bottom: 1.4rem; }
+.overview-link { display: inline-block; margin-top: .35rem; font-size: .92rem; }
+.game-overview { margin-top: 1.25rem; max-width: 68rem; scroll-margin-top: 1.5rem; }
+.game-overview h2 { margin-bottom: 1rem; }
+.game-overview p { max-width: 74ch; line-height: 1.7; }
+.game-overview p + p { margin-top: 1.15rem; }
 .reference-detail { max-width: 44rem; }
 .reference-detail dl { display: grid; grid-template-columns: 9rem 1fr; gap: .45rem 1rem; margin: 1rem 0; }
 .reference-detail dt { color: var(--dim); }

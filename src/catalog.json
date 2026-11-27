@@ -10,6 +10,11 @@
     "metadataUrl": "https://www.wikidata.org/wiki/Q1786006",
     "theme": "scorch",
     "description": "Pick a tank, read the wind and plot a shot across a landscape that changes with every hit.",
+    "overview": [
+      "Scorched Earth turns an artillery duel into a contest of careful aim, improvised tactics and spectacular mistakes. Each player controls a tank on a generated landscape. Set the barrel angle and firing power, then watch the projectile trace its path across the screen. Wind can push a promising shot off course, while explosions carve away the ground and change the next turn's geometry. A direct hit matters, but so does dropping the terrain from beneath an opponent.",
+      "The simple first shot leads into a much larger game. You can play against another person or configure computer opponents, then adjust rules for the wind, landscape, physics and economy. Winning rounds earns money to spend on new weapons and defenses. That gives a match a rhythm: experiment with an unfamiliar weapon, survive long enough to buy something stronger, and adapt when the battlefield no longer resembles the one where you started.",
+      "This page runs the supplied 1.50 shareware DOS edition. Its menus expose more options than a quick duel needs, so the easiest introduction is two tanks and the basic missile. Move on to the weapons shop once aiming feels natural. For a longer session, use the game's own Save Game command in the buying menu and then the website's Save button to keep the resulting file in this browser."
+    ],
     "start": "Dismiss the opening screen, choose Start and set up the two tanks. Click with a mouse or tap the game screen to operate the menus.",
     "controls": "Use the mouse or keyboard shortcuts for menus. The arrow keys adjust aim and power, and Space fires. If you need relative mouse movement, select Capture mouse on desktop or use Trackpad on touch.",
     "touch": [["ArrowLeft", "Left"], ["ArrowUp", "Up"], ["ArrowDown", "Down"], ["ArrowRight", "Right"], ["Space", "Fire"], ["F1", "System menu"], ["Enter", "Enter"], ["Escape", "Esc"]],
@@ -31,6 +36,12 @@
     "metadataUrl": "https://store.steampowered.com/app/7650/XCOM_Terror_From_the_Deep/",
     "theme": "xcom",
     "description": "Run an underwater defence network and command a squad through turn-based missions beneath the ocean.",
+    "overview": [
+      "X-COM: Terror from the Deep moves the alien invasion from the skies to Earth's oceans. The global defence organization survived its first war, but a new threat is stirring beneath the water. You take charge of X-COM's response: watch the underwater Geoscape for activity, establish bases, equip craft and soldiers, and decide where limited money and personnel will have the greatest effect. The campaign asks you to make strategic decisions long before a squad reaches a battlefield.",
+      "When an encounter begins, the game switches to turn-based tactical combat. Explore a multi-level map one soldier at a time, reveal hidden enemies, and spend each unit's time units on movement, aiming and firing. A mission can take place among underwater terrain, wrecks or structures, and visibility and positioning can be as important as firepower. The soldiers you send into danger are part of the same campaign you manage on the Geoscape, so losses and recovered equipment affect what you can attempt next.",
+      "Research and manufacturing connect the two halves of the game. Captured alien materials can lead to new knowledge and equipment, while engineers and facilities determine how quickly you can put discoveries to use. Your bases also need room, supplies and funding. As the alien threat grows, the decisions to expand, intercept, investigate or hold back become harder. That mix of long-term planning and tense individual turns is why a small tactical victory can feel significant.",
+      "This is the original DOS game running in the browser, with its mouse-driven menus and deliberate pace intact. If you are new to it, place your first base, inspect the Geoscape controls and save in one of the game's named slots before you end a session. Press the website's Save button after saving inside X-COM so the changed game files persist between visits on this device."
+    ],
     "start": "Choose a language the first time. Skip the intro with Esc if desired, then select New Game, choose a difficulty and place your first base on the Geoscape.",
     "controls": "Use the mouse for Geoscape and tactical commands. Tap the screen for a left click, or select Trackpad for cursor movement and separate left and right mouse buttons.",
     "touch": [["Escape", "Esc"], ["Enter", "Enter"], ["ArrowLeft", "Left"], ["ArrowUp", "Up"], ["ArrowDown", "Down"], ["ArrowRight", "Right"]],
@@ -52,6 +63,11 @@
     "metadataUrl": "https://www.wikidata.org/wiki/Q18940",
     "theme": "wolf",
     "description": "Explore a maze of corridors, find keys and secret rooms, and make your way to the exit.",
+    "overview": [
+      "Wolfenstein 3D puts you in the corridors of Castle Wolfenstein as Allied agent B.J. Blazkowicz. Your first objective is to escape captivity; beyond that are guards, locked doors and a series of increasingly dangerous floors. The action is viewed through the character's eyes, and the route through each floor is something you learn by exploring rather than by following a map marker. Find the exit elevator to advance, or search more thoroughly for ammunition, health and hidden rooms.",
+      "Movement, shooting and navigation are deliberately immediate. Turn through narrow passages, open doors, listen for enemies and decide when to spend scarce ammunition. Keys unlock parts of a level, while pushable wall sections can conceal supplies or secret areas. Each episode builds from that same loop of exploration and fast combat. The registered DOS edition included here has the original six-episode campaign, not only the first shareware episode.",
+      "This page uses the supplied DOS files and keeps the original keyboard controls. Arrow keys move and turn, Ctrl fires, Space opens doors and Esc brings up the game's menu. The on-screen buttons provide those commands on touch devices. When you want to keep a run, save in one of Wolfenstein's game slots first, then press Save beneath the player so the slot file is stored by this website."
+    ],
     "start": "Press Enter at the title if prompted. Select New Game, choose the first episode and select a difficulty.",
     "controls": "Arrow keys move and turn. Ctrl fires, Space opens doors, Shift runs and Esc opens the menu. Touch controls can be held together to move and fire.",
     "touch": [["ArrowLeft", "Turn left"], ["ArrowUp", "Forward"], ["ArrowDown", "Back"], ["ArrowRight", "Turn right"], ["ControlLeft", "Fire"], ["Space", "Use"], ["ShiftLeft", "Run"], ["Enter", "Enter"], ["Escape", "Esc"]],
@@ -73,6 +89,11 @@
     "metadataUrl": "https://www.team17.com/news/team17s-100-games-part-four-1995-worms-alien-breed-3d-more",
     "theme": "worms",
     "description": "Take turns leading a team across destructible terrain in Team17’s two-player DOS demo.",
+    "overview": [
+      "Worms is a turn-based artillery game in which tiny teams fight across landscapes that rarely survive the match. Players take turns moving one worm, choosing a weapon, judging the angle and distance, and trying to knock an opposing team off the terrain or into the water. Explosions reshape the ground, so a safe position can become a trap after a single shot. A good move can depend as much on where a blast pushes a worm as on the damage it deals.",
+      "The supplied DOS version here is Team17's multiplayer demo v2, built for two people sharing one device. It gives you a taste of the original game's weapons and timed turns, with a limited selection of landscapes and features. The wider retail game's computer opponents, network options and full range of content are not part of this demo. Pass the controls between players, try a few weapons and use the changing terrain to plan the next turn.",
+      "Keyboard movement and aiming work alongside a mouse-operated weapon menu. On a tablet, use the on-screen direction and fire buttons, switch to Trackpad when a menu needs a pointer, and use the separate click buttons to choose a weapon. This demo is intended for matches completed in one sitting; unlike the other featured games, it does not expose a game save that this website can preserve."
+    ],
     "start": "Choose Play Game, then select both teams. The demo is designed for two players sharing the same device. On touch, move the pointer by dragging on the screen in Trackpad mode, then use Left click to select.",
     "controls": "Left and Right move, Up and Down aim, Enter jumps, and holding Space charges a shot. Right-click opens the weapon menu, left-click selects, and C recentres the view.",
     "touch": [["ArrowLeft", "Left"], ["ArrowUp", "Aim up"], ["ArrowDown", "Aim down"], ["ArrowRight", "Right"], ["Enter", "Jump"], ["Space", "Fire"], ["KeyC", "Centre"], ["Escape", "Esc"]],

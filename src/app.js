@@ -178,6 +178,12 @@ function renderGame(game) {
   element('game-title').textContent = game.title;
   main.querySelector('.game-meta').textContent = `${game.genre} · ${game.year}`;
   main.querySelector('.game-description').textContent = game.description;
+  const overview = element('overview-copy');
+  for (const paragraph of game.overview || []) {
+    const p = document.createElement('p');
+    p.textContent = paragraph;
+    overview.append(p);
+  }
   const facts = element('game-facts');
   for (const [label, value] of [['Released', game.year], ['Developer', game.developer], ['Publisher', game.publisher], ['Genre', game.genre], ['Edition', game.edition], ['Platform', 'DOS']]) {
     addFact(facts, label, value);

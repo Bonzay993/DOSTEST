@@ -60,7 +60,7 @@
 
   <template id="game-template">
     <a class="back-link" href="./#games">Game library</a>
-    <div class="game-heading"><p class="game-meta"></p><h1 id="game-title"></h1><p class="game-description"></p></div>
+    <div class="game-heading"><p class="game-meta"></p><h1 id="game-title"></h1><p class="game-description"></p><a class="overview-link" href="#game-overview">Read about this game ↓</a></div>
     <div class="game-layout">
       <section id="cabinet" class="cabinet" aria-label="DOS player">
         <div id="display" class="display">
@@ -109,6 +109,10 @@
         </section>
       </aside>
     </div>
+    <section class="panel game-overview" id="game-overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">About the game</h2>
+      <div id="overview-copy"></div>
+    </section>
   </template>
 </body>
 </html>

@@ -16,14 +16,26 @@ function mount(id) {
 
 function renderLibrary(catalog) {
   mount('library-template');
-  element('count').textContent = `${catalog.length} games`;
+  const playerCount = catalog.filter(game => !game.source).length;
+  element('count').textContent = `${catalog.length.toLocaleString()} entries · ${playerCount} players`;
   const list = element('catalog');
-  for (const game of catalog) {
+  const search = element('game-search');
+  const filter = element('game-filter');
+  const resultCount = element('results-count');
+  const pagination = element('pagination');
+  const searchable = catalog.map(game => ({
+    game,
+    text: [game.title, game.genre, game.developer, game.publisher].filter(Boolean).join(' ').toLocaleLowerCase()
+  }));
+  let page = 0;
+  const pageSize = 24;
+
+  function cardFor(game) {
     const card = document.createElement('a');
     card.className = 'card';
     card.href = `?game=${encodeURIComponent(game.id)}`;
     const cover = document.createElement('div');
-    cover.className = `cover ${game.theme ?? ''}`;
+    cover.className = `cover ${game.theme ?? 'reference-cover'}`;
     cover.setAttribute('aria-hidden', 'true');
     if (game.cover) {
       const image = document.createElement('img');
@@ -31,9 +43,14 @@ function renderLibrary(catalog) {
       image.alt = '';
       image.loading = 'lazy';
       cover.append(image);
+    } else if (game.source) {
+      const initial = document.createElement('strong');
+      initial.className = 'cover-initial';
+      initial.textContent = game.title.charAt(0).toUpperCase();
+      cover.append(initial);
     }
     const year = document.createElement('span');
-    year.textContent = game.year;
+    year.textContent = game.year || 'DOS';
     cover.append(year);
     const info = document.createElement('div');
     info.className = 'card-content';
@@ -41,14 +58,67 @@ function renderLibrary(catalog) {
     title.textContent = game.title;
     const genre = document.createElement('p');
     genre.className = 'game-meta';
-    genre.textContent = game.genre;
+    genre.textContent = game.genre || 'DOS game';
     const description = document.createElement('p');
-    description.textContent = game.description;
+    description.textContent = game.source ? 'Catalogue entry · Game files unavailable' : game.bundle ? 'Ready to play' : 'Player available · Local bundle needed';
     info.append(title, genre, description);
     card.append(cover, info);
-    list.append(card);
+    return card;
   }
+
+  function update() {
+    const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const mode = filter.value;
+    const matches = searchable.filter(({ game, text }) =>
+      (mode === 'all' || (mode === 'reference') === Boolean(game.source)) && words.every(word => text.includes(word))
+    );
+    const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(page, totalPages - 1);
+    list.replaceChildren(...matches.slice(page * pageSize, (page + 1) * pageSize).map(({ game }) => cardFor(game)));
+    resultCount.textContent = `${matches.length.toLocaleString()} matching ${matches.length === 1 ? 'entry' : 'entries'}${matches.length ? ` · Page ${page + 1} of ${totalPages}` : ''}`;
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-results';
+      empty.textContent = 'No games match this search. Try a title, genre or studio.';
+      list.append(empty);
+    }
+    pagination.replaceChildren();
+    if (totalPages > 1) {
+      for (const [label, next, disabled] of [['Previous', page - 1, page === 0], ['Next', page + 1, page === totalPages - 1]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.disabled = disabled;
+        button.addEventListener('click', () => {
+          page = next;
+          update();
+          element('games').scrollIntoView();
+        });
+        pagination.append(button);
+      }
+    }
+  }
+  search.addEventListener('input', () => { page = 0; update(); });
+  filter.addEventListener('change', () => { page = 0; update(); });
+  update();
   addLibraryAd().catch(() => {});
+}
+
+function renderReference(game) {
+  mount('reference-template');
+  document.title = `${game.title} | DOS Arcade`;
+  element('reference-title').textContent = game.title;
+  element('reference-subtitle').textContent = 'This DOS title is listed in the catalogue. A playable bundle has not been configured.';
+  const facts = element('reference-facts');
+  for (const [label, value] of [['Genre', game.genre], ['First release', game.year], ['Developer', game.developer], ['Publisher', game.publisher]]) {
+    if (!value) continue;
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const definition = document.createElement('dd');
+    definition.textContent = value;
+    facts.append(term, definition);
+  }
+  element('reference-source').href = game.source;
 }
 
 async function addLibraryAd() {
@@ -308,7 +378,8 @@ try {
   const catalog = await response.json();
   const id = new URLSearchParams(location.search).get('game');
   const game = catalog.find(entry => entry.id === id);
-  if (game) renderGame(game);
+  if (game?.source) renderReference(game);
+  else if (game) renderGame(game);
   else renderLibrary(catalog);
 } catch (error) {
   const status = document.createElement('p');

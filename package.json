@@ -7,7 +7,8 @@
     "build:local": "node scripts/build.mjs --local",
     "dev": "node scripts/serve.mjs dist.local",
     "preview": "node scripts/serve.mjs dist",
-    "bundle": "node scripts/bundle.mjs"
+    "bundle": "node scripts/bundle.mjs",
+    "import:wikidata": "node scripts/import-wikidata.mjs"
   },
   "dependencies": {
     "emulators": "8.5.2",

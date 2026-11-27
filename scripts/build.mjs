@@ -5,6 +5,7 @@ import { catalog, root } from './bundle.mjs';
 const local = process.argv.includes('--local');
 const output = join(root, local ? 'dist.local' : 'dist');
 const entries = JSON.parse(await readFile(join(root, 'src/hosted-games.json'), 'utf8'));
+const wikidataGames = JSON.parse(await readFile(join(root, 'src/wikidata-games.json'), 'utf8'));
 if (typeof entries !== 'object' || entries === null || Array.isArray(entries)) throw new Error('Invalid hosted-games.json.');
 
 for (const [id, deployment] of Object.entries(entries)) {
@@ -16,7 +17,7 @@ for (const [id, deployment] of Object.entries(entries)) {
 await rm(output, { recursive: true, force: true });
 await mkdir(join(output, 'emulator'), { recursive: true });
 for (const file of await readdir(join(root, 'src'))) {
-  if (file !== 'hosted-games.json' && file !== 'catalog.json') await cp(join(root, 'src', file), join(output, file), { recursive: true });
+  if (!['hosted-games.json', 'catalog.json', 'wikidata-games.json'].includes(file)) await cp(join(root, 'src', file), join(output, file), { recursive: true });
 }
 for (const file of ['emulators.js', 'wdosbox.js', 'wdosbox.wasm', 'wlibzip.js', 'wlibzip.wasm']) {
   await cp(join(root, 'node_modules/emulators/dist', file), join(output, 'emulator', file));
@@ -48,5 +49,9 @@ const publishedCatalog = await Promise.all(catalog.map(async ({ launch, memory, 
   }
   return { ...game, bundle };
 }));
-await writeFile(join(output, 'catalog.json'), JSON.stringify(publishedCatalog));
+const normalizeTitle = title => title.toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]/g, '');
+const featuredTitles = new Set(publishedCatalog.map(game => normalizeTitle(game.title)));
+const references = wikidataGames.filter(game => !featuredTitles.has(normalizeTitle(game.title)));
+await writeFile(join(output, 'catalog.json'), JSON.stringify([...publishedCatalog, ...references]));
+console.log(`Published ${publishedCatalog.length} player entries and ${references.length} Wikidata catalogue entries.`);
 console.log(`Built ${output}`);

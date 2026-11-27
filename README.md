@@ -2,6 +2,8 @@
 
 DOS Arcade is a static browser player for the original DOS executables. A pinned js-dos runtime runs DOSBox in a browser worker. The host serves the website, emulator and any approved game bundles. Saves are stored per game edition in IndexedDB on each browser profile.
 
+The library includes four configured player entries and 2,492 additional DOS catalogue entries imported from Wikidata. Search works across titles, genres, developers and publishers. Catalogue-only pages show source metadata and clearly state that no game bundle is available. They do not launch games.
+
 ## Run the prototype
 
 ```powershell
@@ -40,9 +42,17 @@ Keep the rights record for the exact edition, the game data and cover art before
 
 The website persists game files. It does not capture the CPU or memory state at the instant you press Save. A save is confirmed after the browser database transaction completes. Games that change files while running may require saving at a stable in-game menu. The storage interface keeps the game and edition key plus a revision, which gives a future account-backed implementation a basis for per-user records and conflict detection.
 
+## Wikidata catalogue
+
+`src/wikidata-games.json` is a checked-in snapshot of the [Wikidata DOS platform report](https://www.wikidata.org/wiki/Wikidata:WikiProject_Video_games/Reports/Platform/DOS). Refresh it with `npm.cmd run import:wikidata`, then run `npm.cmd run build`. The importer keeps records marked as video games or interactive fiction and writes stable IDs based on Wikidata QIDs. The build omits entries whose normalized title duplicates one of the four configured players. The import returned 2,495 records on 28 November 2026 and the build exposes 2,492 of them alongside the players. Records contain title, genre, first listed release year, developer, publisher and a direct Wikidata link when those fields are present. Wikidata [releases structured data under CC0](https://www.wikidata.org/wiki/Wikidata:Licensing).
+
+The imported titles are references. To make one playable, obtain an edition that may be distributed on the intended ad-supported site, add its player configuration and instructions to `src/catalog.json`, build and test a `.jsdos` bundle, then add a hosting permission record in `src/hosted-games.json`. Browser play and local saving need testing for each edition. The generated catalogue covers are typographic CSS art. No third-party box art or Wikidata image has been copied, since image licences and artwork rights need individual checks.
+
 ### Prototype checks
 
 Tests used headless Chrome 156 on Windows and its simulated touchscreen. Wolfenstein 3D entered episode 1, produced audio samples and loaded a named slot after reopening. X-COM installed from the supplied media, placed a base in the Geoscape and loaded a saved campaign after reopening. Scorched Earth fired a shot and restored a `.SAV` file to a playable round after reopening. All three exported backups and accepted them in separate browser profiles. In the Worms demo, simulated touch selected both teams, confirmed the landscape and fired a shot. The demo produced audio samples. Fullscreen entered and exited in desktop Chrome.
+
+For the Wikidata expansion, a new headless Chrome check confirmed the 2,496-entry count, 24-card pagination, search, catalogue detail page, player filter and featured player page on the local production build. It did not retest DOS gameplay or physical Android input.
 
 On the private preview, the signed-in browser opened the catalogue and player. Unsigned requests to the homepage and catalogue returned HTTP 401. Gameplay and persistence were exercised on the local build. Physical Android, Scorched Earth and X-COM audio, and the APK flow remain to be tested.
 

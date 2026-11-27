@@ -23,14 +23,21 @@
     <section class="hero" aria-labelledby="library-title">
       <div class="hero-copy">
         <h1 id="library-title">The DOS<br>game library</h1>
-        <p>Classic PC games in your browser. Play with a keyboard and mouse or use the on-screen controls.</p>
+        <p>Explore DOS games, then play the titles with a configured player. Bring a local game bundle when one is not hosted.</p>
         <a class="button primary" href="#games">Browse games</a>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="monitor"><div class="monitor-screen"><span>C:\&gt;_</span></div><i></i></div></div>
     </section>
     <section id="games" aria-labelledby="games-title">
       <div class="section-heading"><h2 id="games-title">Game library</h2><p id="count"></p></div>
+      <div class="library-tools">
+        <label for="game-search">Search titles, genres and studios<input id="game-search" type="search" placeholder="Search the DOS library" autocomplete="off"></label>
+        <label for="game-filter">Show<select id="game-filter"><option value="all">All entries</option><option value="player">Player available</option><option value="reference">Catalogue only</option></select></label>
+      </div>
+      <p id="results-count" class="results-count" role="status"></p>
       <div id="catalog" class="catalog"></div>
+      <div id="pagination" class="pagination"></div>
+      <p class="library-source">Catalogue metadata comes from <a href="https://www.wikidata.org/wiki/Wikidata:WikiProject_Video_games/Reports/Platform/DOS">Wikidata’s DOS report</a>. A catalogue entry does not mean its game files are available to play. The player is configured for the featured titles.</p>
     </section>
     <section id="saving" class="panel save-help" aria-labelledby="saving-title">
       <h2 id="saving-title">Keep your progress</h2>
@@ -38,6 +45,17 @@
       <p>Local saves belong to this browser profile and site address. Clearing website data can remove them. Keep a copy with <strong>Download Backup</strong> and use <strong>Restore Backup</strong> to bring it back.</p>
     </section>
     <div id="library-ad" class="library-ad" hidden></div>
+  </template>
+
+  <template id="reference-template">
+    <a class="back-link" href="./#games">Game library</a>
+    <div class="game-heading"><p class="game-meta">DOS catalogue entry</p><h1 id="reference-title"></h1><p id="reference-subtitle"></p></div>
+    <section class="panel reference-detail">
+      <h2>About this game</h2>
+      <dl id="reference-facts"></dl>
+      <p>Game files and a configured player are not available for this entry yet.</p>
+      <p><a id="reference-source" rel="noopener noreferrer" target="_blank">View the Wikidata record</a></p>
+    </section>
   </template>
 
   <template id="game-template">

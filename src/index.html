@@ -23,8 +23,8 @@
     <section class="hero" aria-labelledby="library-title">
       <div class="hero-copy">
         <h1 id="library-title">The DOS<br>game library</h1>
-        <p>Explore DOS games, then play the titles with a configured player. Bring a local game bundle when one is not hosted.</p>
-        <a class="button primary" href="#games">Browse games</a>
+        <p id="hero-intro">Explore the DOS catalogue and the featured game players.</p>
+        <a class="button primary" id="hero-action" href="#games">Browse games</a>
       </div>
       <div class="hero-art" aria-hidden="true"><div class="monitor"><div class="monitor-screen"><span>C:\&gt;_</span></div><i></i></div></div>
     </section>
@@ -32,12 +32,12 @@
       <div class="section-heading"><h2 id="games-title">Game library</h2><p id="count"></p></div>
       <div class="library-tools">
         <label for="game-search">Search titles, genres and studios<input id="game-search" type="search" placeholder="Search the DOS library" autocomplete="off"></label>
-        <label for="game-filter">Show<select id="game-filter"><option value="all">All entries</option><option value="player">Player available</option><option value="reference">Catalogue only</option></select></label>
+        <label for="game-filter">Show<select id="game-filter"><option value="player" selected>Featured games</option><option value="all">All entries</option><option value="reference">Catalogue only</option></select></label>
       </div>
       <p id="results-count" class="results-count" role="status"></p>
       <div id="catalog" class="catalog"></div>
       <div id="pagination" class="pagination"></div>
-      <p class="library-source">Catalogue metadata comes from <a href="https://www.wikidata.org/wiki/Wikidata:WikiProject_Video_games/Reports/Platform/DOS">Wikidata’s DOS report</a>. A catalogue entry does not mean its game files are available to play. The player is configured for the featured titles.</p>
+      <p class="library-source">Explore additional titles by choosing All entries. Their metadata comes from <a href="https://www.wikidata.org/wiki/Wikidata:WikiProject_Video_games/Reports/Platform/DOS">Wikidata’s DOS report</a>. Catalogue-only entries do not have game files or a player.</p>
     </section>
     <section id="saving" class="panel save-help" aria-labelledby="saving-title">
       <h2 id="saving-title">Keep your progress</h2>

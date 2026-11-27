@@ -17,7 +17,12 @@ function mount(id) {
 function renderLibrary(catalog) {
   mount('library-template');
   const playerCount = catalog.filter(game => !game.source).length;
-  element('count').textContent = `${catalog.length.toLocaleString()} entries · ${playerCount} players`;
+  const hostedCount = catalog.filter(game => !game.source && game.bundle).length;
+  element('hero-intro').textContent = hostedCount
+    ? `Play ${hostedCount} featured DOS games in your browser. Explore the larger catalogue to discover more titles.`
+    : 'Explore the DOS catalogue and the featured players. Choose a local bundle to play a game without a hosted copy.';
+  element('hero-action').textContent = hostedCount ? 'Play games' : 'Browse players';
+  element('count').textContent = `${hostedCount} ready to play · ${playerCount} configured players · ${(catalog.length - playerCount).toLocaleString()} catalogue entries`;
   const list = element('catalog');
   const search = element('game-search');
   const filter = element('game-filter');

@@ -54,7 +54,7 @@ Tests used headless Chrome 156 on Windows and its simulated touchscreen. Wolfens
 
 For the Wikidata expansion, a new headless Chrome check confirmed the 2,496-entry count, 24-card pagination, search, catalogue detail page, player filter and featured player page on the local production build. It did not retest DOS gameplay or physical Android input.
 
-On the private preview, the signed-in browser opened the catalogue and player. Unsigned requests to the homepage and catalogue returned HTTP 401. Gameplay and persistence were exercised on the local build. Physical Android, Scorched Earth and X-COM audio, and the APK flow remain to be tested.
+The owner-only private Site preview includes the four supplied `.jsdos` test bundles so a signed-in owner can launch them directly. Those binaries are present only in the separate Site source and deployment, not this GitHub repository. Unsigned requests to the earlier preview homepage and catalogue returned HTTP 401. The individual gameplay and persistence checks above were exercised on the local build. Gameplay and saving on the deployed origin, physical Android, Scorched Earth and X-COM audio, and the APK flow remain to be tested.
 
 ## Cloudflare deployment
 

@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { root } from './bundle.mjs';
 import { igdbOverlay, matchIgdbGame } from './igdb-match.mjs';
 
-const clientId = process.env.IGDB_CLIENT_ID?.trim();
-const clientSecret = process.env.IGDB_CLIENT_SECRET?.trim();
+const localCredentials = JSON.parse(await readFile(join(root, '.local/igdb-credentials.json'), 'utf8').catch(() => '{}'));
+const clientId = (process.env.IGDB_CLIENT_ID || localCredentials.clientId)?.trim();
+const clientSecret = (process.env.IGDB_CLIENT_SECRET || localCredentials.clientSecret)?.trim();
 if (!clientId || !clientSecret) {
-  throw new Error('Set IGDB_CLIENT_ID and IGDB_CLIENT_SECRET in this terminal before running import:igdb. Keep the secret out of Git and the browser.');
+  throw new Error('Set IGDB_CLIENT_ID and IGDB_CLIENT_SECRET, or create ignored .local/igdb-credentials.json with clientId and clientSecret. Keep the secret out of Git and the browser.');
 }
 
 const limitOption = process.argv.find(value => value.startsWith('--limit='));

@@ -102,6 +102,10 @@ button[aria-pressed="true"], button.held { background: #405539; border-color: va
 .game-overview p { max-width: 74ch; line-height: 1.7; }
 .game-overview p + p { margin-top: 1.15rem; }
 .reference-detail { max-width: 44rem; }
+.reference-art { float: right; width: min(40%, 13rem); margin: 0 0 1rem 1.3rem; }
+.reference-art img { display: block; width: 100%; border-radius: .35rem; }
+.reference-art figcaption { color: var(--dim); font-size: .8rem; margin-top: .4rem; }
+.reference-detail::after { content: ''; display: block; clear: both; }
 .reference-detail dl { display: grid; grid-template-columns: 9rem 1fr; gap: .45rem 1rem; margin: 1rem 0; }
 .reference-detail dt { color: var(--dim); }
 .reference-detail dd { margin: 0; }

@@ -17,7 +17,7 @@
     </div>
   </header>
   <main class="shell" id="main" aria-busy="true"><p class="status" role="status">Loading game library…</p></main>
-  <footer class="shell site-footer"><span>DOS Arcade</span><div><a href="./privacy.html">Privacy</a> · <a href="./emulator/LICENSE.txt">Emulator licence</a> · <a href="https://github.com/caiiiycuk/emulators/tree/v8.5.2">Emulator source</a></div></footer>
+  <footer class="shell site-footer"><span>DOS Arcade</span><div><a href="./privacy.html">Privacy</a> · <a href="./emulator/LICENSE.txt">Emulator licence</a> · <a href="https://github.com/caiiiycuk/emulators/tree/v8.5.2">Emulator source</a><span id="igdb-credit" hidden> · <a href="https://www.igdb.com/">Game data by IGDB</a></span></div></footer>
 
   <template id="library-template">
     <section class="hero" aria-labelledby="library-title">
@@ -52,9 +52,12 @@
     <div class="game-heading"><p class="game-meta">DOS catalogue entry</p><h1 id="reference-title"></h1><p id="reference-subtitle"></p></div>
     <section class="panel reference-detail">
       <h2>About this game</h2>
+      <figure id="reference-art" class="reference-art" hidden><img id="reference-image" alt=""><figcaption>Cover image via IGDB; edition may vary.</figcaption></figure>
+      <p id="reference-description" hidden></p>
       <dl id="reference-facts"></dl>
       <p>Game files and a configured player are not available for this entry yet.</p>
       <p><a id="reference-source" rel="noopener noreferrer" target="_blank">View the Wikidata record</a></p>
+      <p id="reference-igdb-source" hidden><a id="reference-igdb-link" rel="noopener noreferrer" target="_blank">Game data by IGDB</a></p>
     </section>
   </template>
 

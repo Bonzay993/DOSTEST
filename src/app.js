@@ -84,7 +84,7 @@ function renderLibrary(catalog) {
     if (game.description) {
       const description = document.createElement('p');
       description.className = 'card-description';
-      description.textContent = game.description;
+      description.textContent = game.description.length > 170 ? `${game.description.slice(0, 167).trimEnd()}…` : game.description;
       info.append(description);
     }
     info.append(status);
@@ -135,11 +135,24 @@ function renderReference(game) {
   document.title = `${game.title} | DOS Arcade`;
   element('reference-title').textContent = game.title;
   element('reference-subtitle').textContent = 'This DOS title is listed in the catalogue. A playable bundle has not been configured.';
+  if (game.description) {
+    element('reference-description').hidden = false;
+    element('reference-description').textContent = game.description;
+  }
+  if (game.cover) {
+    element('reference-art').hidden = false;
+    element('reference-image').src = game.cover;
+    element('reference-image').alt = `Cover art for ${game.title}`;
+  }
   const facts = element('reference-facts');
   for (const [label, value] of [['Genre', game.genre], ['First release', game.year], ['Developer', game.developer], ['Publisher', game.publisher]]) {
     addFact(facts, label, value);
   }
   element('reference-source').href = game.source;
+  if (game.igdbUrl) {
+    element('reference-igdb-source').hidden = false;
+    element('reference-igdb-link').href = game.igdbUrl;
+  }
 }
 
 async function addLibraryAd() {
@@ -417,6 +430,7 @@ try {
   const response = await fetch('./catalog.json');
   if (!response.ok) throw new Error('The game catalogue could not load.');
   const catalog = await response.json();
+  element('igdb-credit').hidden = !catalog.some(entry => entry.igdbUrl);
   const id = new URLSearchParams(location.search).get('game');
   const game = catalog.find(entry => entry.id === id);
   if (game?.source) renderReference(game);
